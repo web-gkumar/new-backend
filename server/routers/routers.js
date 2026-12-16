@@ -1,11 +1,18 @@
 const express = require("express");
 const router = express.Router();
 const authMiddleware = require("../middlewares/auth.middleware");
+const googleAuth = require("../middleware/googleAuth");
 
 const { login, register, forgotPassword, resetPassword } = require("../controllers/auth_controller");
+const { googleLogin, getGoogleProfile } = require("../controllers/googleAuthController");
 const { getProfile, updateProfile  } = require("../controllers/user.controller");
 const orderCtrl  = require("../controllers/orderController");
 const upload = require("../config/multer");
+
+
+/* Google Login */
+router.post("/login", googleLogin);
+router.get("/profile", googleAuth, getGoogleProfile);
 
 /* Profile */
 router.post("/login", login);

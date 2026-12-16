@@ -1,0 +1,23 @@
+
+const mongoose = require("mongoose");
+
+const googleUserSchema = new mongoose.Schema(
+  {
+    googleId: { type: String, required: true, unique: true},
+    name: { type: String, required: true, trim: true},
+    email: { type: String, required: true, lowercase: true, trim: true},
+    profileImage: { type: String, default: ""},
+    authProvider: { type: String, enum: ["google"], default: "google"},
+    mobile: { type: String, default: null},
+    role: { type: String, enum: ["farmer", "buyer", "both"], default: null},
+    isVerified: { type: Boolean, default: true}
+  },
+  {timestamps: true}
+);
+
+googleUserSchema.index(
+  { email: 1 },
+  { unique: true }
+);
+
+module.exports = mongoose.model("GoogleUser", googleUserSchema);
