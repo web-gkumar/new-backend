@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const authMiddleware = require("../middlewares/auth.middleware");
-const googleAuth = require("../middleware/googleAuth");
+const googleAuth = require("../middlewares/googleAuth");
 
 const { login, register, forgotPassword, resetPassword } = require("../controllers/auth_controller");
 const { googleLogin, getGoogleProfile } = require("../controllers/googleAuthController");
