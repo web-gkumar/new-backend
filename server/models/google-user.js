@@ -9,7 +9,8 @@ const googleUserSchema = new mongoose.Schema(
     profileImage: { type: String, default: ""},
     authProvider: { type: String, enum: ["google"], default: "google"},
     mobile: { type: String, default: null},
-    role: { type: String, enum: ["farmer", "buyer", "both"], default: null},
+    address: { type: String, default: null},
+    role: { type: String, enum: ["farmer", "buyer"], default: 'farmer'},
     isVerified: { type: Boolean, default: true}
   },
   {timestamps: true}

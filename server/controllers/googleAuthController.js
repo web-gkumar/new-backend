@@ -1,9 +1,7 @@
 
 const jwt = require("jsonwebtoken");
 const { OAuth2Client } = require("google-auth-library");
-
 const GoogleUser = require("../models/google-user");
-
 const googleClient = new OAuth2Client();
 
 // ================= GOOGLE LOGIN =================
@@ -37,7 +35,7 @@ exports.googleLogin = async (req, res) => {
     // 8. Generate JWT
     const token = jwt.sign(
       { userId: user._id, googleId: user.googleId, email: user.email, authProvider: "google"},
-      process.env.JWT_SECRET,
+        process.env.JWT_SECRET,
       { expiresIn: "5d"}
     );
 
@@ -46,7 +44,6 @@ exports.googleLogin = async (req, res) => {
     delete userData.__v;
     // 10. Send response
     return res.status(200).json({success: true, message: "Google login successful", token, user: userData});
-
   } catch (error) {
     console.error("Google Login Error:", error.message);
     return res.status(401).json({success: false, message: "Google authentication failed"});
@@ -57,26 +54,12 @@ exports.googleLogin = async (req, res) => {
 // ================= GET GOOGLE PROFILE =================
 exports.getGoogleProfile = async (req, res) => {
   try {
-    const user = await GoogleUser.findById(
-      req.user.userId
-    ).select("-__v");
-
+    const user = await GoogleUser.findById( req.user.userId).select("-__v");
     if (!user) {
-      return res.status(404).json({
-        success: false,
-        message: "Google user not found"
-      });
+      return res.status(404).json({ success: false, message: "Google user not found"});
     }
-
-    return res.status(200).json({
-      success: true,
-      user
-    });
-
+    return res.status(200).json({ success: true, user });
   } catch (error) {
-    return res.status(500).json({
-      success: false,
-      message: error.message
-    });
+    return res.status(500).json({ success: false, message: error.message });
   }
 };
