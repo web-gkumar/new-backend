@@ -10,8 +10,13 @@ const googleUserSchema = new mongoose.Schema(
     authProvider: { type: String, enum: ["google"], default: "google"},
     mobile: { type: String, default: null},
     address: { type: String, default: null},
+    country: { type: String, default: 'India'},
+    village: { type: String, default: null},
+    district: { type: String, default: null},
+    state: { type: String, default: null},
+    pincode: { type: String, default: null},
     role: { type: String, enum: ["farmer", "buyer"], default: 'farmer'},
-    isVerified: { type: Boolean, default: true}
+    isVerified: { type: Boolean, default: true},
   },
   {timestamps: true}
 );
