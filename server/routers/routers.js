@@ -11,15 +11,15 @@ const upload = require("../config/multer");
 
 
 /* Google Login */
-router.post("/login", googleLogin);
+router.post("/google-login", googleLogin);
 router.get("/profile", googleAuth, getGoogleProfile);
 
 /* Profile */
-router.post("/login", login);
-router.post("/register", register);
-router.post("/forgot-password", forgotPassword);
-router.post("/reset-password", resetPassword);
-router.put("/profile", authMiddleware, updateProfile);
+// router.post("/login", login);
+// router.post("/register", register);
+// router.post("/forgot-password", forgotPassword);
+// router.post("/reset-password", resetPassword);
+// router.put("/profile", authMiddleware, updateProfile);
 
 /* Orders */
 router.get("/orders", orderCtrl.getOrdersByUser);
