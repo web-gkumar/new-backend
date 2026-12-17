@@ -15,9 +15,6 @@ const googleUserSchema = new mongoose.Schema(
   {timestamps: true}
 );
 
-googleUserSchema.index(
-  { email: 1 },
-  { unique: true }
-);
+googleUserSchema.index( { email: 1 }, { unique: true });
 
 module.exports = mongoose.model("GoogleUser", googleUserSchema);

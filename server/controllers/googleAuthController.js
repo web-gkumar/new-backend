@@ -10,91 +10,46 @@ const googleClient = new OAuth2Client();
 exports.googleLogin = async (req, res) => {
   try {
     const { idToken } = req.body;
-
     // 1. Validate token
-    if (!idToken) {
-      return res.status(400).json({
-        success: false,
-        message: "Google ID Token is required"
-      });
-    }
-
+    if (!idToken) {return res.status(400).json({success: false, message: "Google ID Token is required"});}
     // 2. Verify Google token
-    const ticket = await googleClient.verifyIdToken({
-      idToken,
-      audience: [ process.env.GOOGLE_CLIENT_ID, process.env.GOOGLE_ANDROID_CLIENT_ID].filter(Boolean)
-    });
-
+    const ticket = await googleClient.verifyIdToken({idToken, audience: [ process.env.GOOGLE_CLIENT_ID, process.env.GOOGLE_ANDROID_CLIENT_ID].filter(Boolean)});
     // 3. Get Google profile
     const payload = ticket.getPayload();
     const googleId = payload.sub;
     const name = payload.name;
     const email = payload.email?.toLowerCase();
     const profileImage = payload.picture || "";
-
     // 4. Verify email
-    if (!email || !payload.email_verified) {
-      return res.status(401).json({ success: false, message: "Google email is not verified"});
-    }
-
+    if (!email || !payload.email_verified) {return res.status(401).json({ success: false, message: "Google email is not verified"});}
     // 5. Find Google user
     let user = await GoogleUser.findOne({googleId});
-
     // 6. Check email if Google ID not found
     if (!user) {
       const existingEmail = await GoogleUser.findOne({ email });
-
       if (existingEmail) {
-        return res.status(409).json({
-          success: false,
-          message: "This email is already linked to another Google account"
-        });
+        return res.status(409).json({success: false, message: "This email is already linked to another Google account"});
       }
-
       // 7. Create new Google user
-      user = await GoogleUser.create({
-        googleId,
-        name,
-        email,
-        profileImage,
-        authProvider: "google"
-      });
+      user = await GoogleUser.create({ googleId, name, email, profileImage, authProvider: "google"});
     }
 
     // 8. Generate JWT
     const token = jwt.sign(
-      {
-        userId: user._id,
-        googleId: user.googleId,
-        email: user.email,
-        authProvider: "google"
-      },
+      { userId: user._id, googleId: user.googleId, email: user.email, authProvider: "google"},
       process.env.JWT_SECRET,
-      {
-        expiresIn: "5d"
-      }
+      { expiresIn: "5d"}
     );
 
     // 9. Safe user response
     const userData = user.toObject();
-
     delete userData.__v;
-
     // 10. Send response
-    return res.status(200).json({
-      success: true,
-      message: "Google login successful",
-      token,
-      user: userData
-    });
+    return res.status(200).json({success: true, message: "Google login successful", token, user: userData});
 
   } catch (error) {
     console.error("Google Login Error:", error.message);
-
-    return res.status(401).json({
-      success: false,
-      message: "Google authentication failed"
-    });
+    return res.status(401).json({success: false, message: "Google authentication failed"});
   }
 };
 
