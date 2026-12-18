@@ -5,7 +5,7 @@ const googleAuth = require("../middlewares/googleAuth");
 
 const { login, register, forgotPassword, resetPassword } = require("../controllers/auth_controller");
 const { googleLogin, getGoogleProfile } = require("../controllers/googleAuthController");
-const { getProfile, updateProfile  } = require("../controllers/user.controller");
+const { getProfile, updateProfile  } = require("../controllers/googleAuthController");
 const orderCtrl  = require("../controllers/orderController");
 const upload = require("../config/multer");
 
