@@ -20,7 +20,7 @@ router.get("/profile", googleAuth, getGoogleProfile);
 // router.post("/forgot-password", forgotPassword);
 // router.post("/reset-password", resetPassword);
 // router.put("/profile", authMiddleware, updateProfile);
-router.put("/update-profile", authMiddleware, authController.updateProfile);
+router.put("/update-profile", authMiddleware, updateProfile);
 
 /* Orders */
 router.get("/orders", orderCtrl.getOrdersByUser);
