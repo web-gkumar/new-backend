@@ -15,7 +15,7 @@ const googleUserSchema = new mongoose.Schema(
     district: { type: String, default: null},
     state: { type: String, default: null},
     pincode: { type: String, default: null},
-    role: { type: String, enum: ["buyer", 'seller'], default: 'buyer'},
+    role: { type: String, enum: ["buyer", "seller"], default: 'buyer'},
     isVerified: { type: Boolean, default: true},
   },
   {timestamps: true}
