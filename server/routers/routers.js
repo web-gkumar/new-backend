@@ -6,17 +6,19 @@ const { googleLogin, getGoogleProfile, updateProfile } = require("../controllers
 const orderCtrl  = require("../controllers/orderController");
 const upload = require("../config/multer");
 
-
-/* Google Login */
+/* Google Login & Profile */
 router.post("/google-login", googleLogin);
 router.get("/profile", googleAuth, getGoogleProfile);
 router.put("/update-profile", authMiddleware, updateProfile);
 
-/* Orders */
-router.get("/orders", orderCtrl.getOrdersByUser);
-router.post("/orders", upload.array("files", 5), orderCtrl.createOrder);
-router.put("/orders/:id", upload.array("files"), orderCtrl.updateOrder);
-router.delete("/orders/:id", orderCtrl.deleteOrder);
+/* Catalog (Categories + Master Products) */
+router.get("/catalog", orderCtrl.getCatalogData);
 
+/* Orders / Listings */
+router.get("/orders", orderCtrl.getAllOrders);
+router.get("/my-orders", authMiddleware, orderCtrl.getMyOrders);
+router.post("/orders", authMiddleware, upload.array("files", 5), orderCtrl.createOrder);
+router.put("/orders/:id", authMiddleware, upload.array("files", 5), orderCtrl.updateOrder);
+router.delete("/orders/:id", authMiddleware, orderCtrl.deleteOrder);
 
 module.exports = router;
