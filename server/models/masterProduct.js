@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 
 const MasterProductSchema = new mongoose.Schema(
   {
-    prodId: { type: Number, required: true, unique: true },
+    prodId: { type: Number, required: true},
     catId: { type: Number, required: true },
     name: { type: String, required: true, trim: true },
     hindiName: { type: String, required: true, trim: true },

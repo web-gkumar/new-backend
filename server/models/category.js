@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 
 const CategorySchema = new mongoose.Schema(
   {
-    catId: { type: Number, required: true, unique: true },
+    catId: { type: Number, required: true},
     name: { type: String, required: true, trim: true },
     hindiName: { type: String, required: true, trim: true },
     image: { type: String, required: true },
